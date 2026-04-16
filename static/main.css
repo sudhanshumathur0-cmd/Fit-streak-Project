@@ -1,12 +1,11 @@
 /* ===== MAIN.CSS - Global Styles ===== */
 :root {
-    --primary    : #FF4500;
+    --primary    : #090300;
     --nav-bg     : rgba(0, 0, 0, 0.95);
     --side-bg    : rgba(255, 255, 255, 0.03);
     --glass-border: rgba(255, 255, 255, 0.1);
 }
 
-* { margin:0; padding:0; box-sizing:border-box; }
 
 body {
     background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
