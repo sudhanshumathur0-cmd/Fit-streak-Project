@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitStreak | Motivation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='motivation.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='my_logo.jpg') }}" type="image/jpeg">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='my_logo.jpg') }}" alt="Logo" class="nav-logo">
+        <span>FitStreak</span>
+    </div>
+    <div class="nav-right">
+        <span class="nav-greeting">Hey, <strong id="nav-username"></strong> 👋</span>
+        <a href="/profile" style="text-decoration:none;"><button class="profile-btn">👤 Profile</button></a>
+    </div>
+</div>
+<div class="dashboard">
+    <div class="sidebar">
+        <a href="/" id="nav-home">🏠 Home</a>
+        <a href="/leaderboard" id="nav-leaderboard">🏆 Leaderboard</a>
+        <a href="/challenges" id="nav-challenges">💎 Challenges</a>
+        <a href="/friends" id="nav-friends">👥 Friends</a>
+        <a href="/motivation" id="nav-motivation">💪 Motivation</a>
+        <div class="sidebar-divider"></div>
+        <a href="#" onclick="logoutUser()" style="color:#ff6b6b;">🚪 Logout</a>
+    </div>
+    <div class="main-content">
+
+        <!-- Quote of the Day - Full width vertical card -->
+        <div class="quote-hero">
+            <div class="quote-flame">🔥</div>
+            <div class="quote-label">QUOTE OF THE DAY</div>
+            <p class="quote-text" id="daily-quote">"Loading..."</p>
+            <p class="quote-author" id="quote-author"></p>
+            <button class="new-quote-btn" onclick="newQuote()">🎲 New Quote</button>
+        </div>
+
+        <!-- Fitness Tips - vertical cards -->
+        <h3 class="section-title">🧠 Fitness Tips</h3>
+        <div class="tips-list" id="tips-list"></div>
+
+        <!-- Workout Routines with YouTube embeds -->
+        <h3 class="section-title">🎥 Workout Routines</h3>
+        <div class="videos-list" id="videos-list"></div>
+
+    </div>
+</div>
+<div class="upload-toast" id="upload-toast"></div>
+<script type="module" src="{{ url_for('static', filename='auth.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='motivation.js') }}"></script>
+</body>
+</html>

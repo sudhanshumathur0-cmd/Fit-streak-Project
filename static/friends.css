@@ -1,0 +1,36 @@
+/* friends.css */
+.tabs-row { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+.tab-pill { padding:8px 20px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:20px; color:#aaa; font-size:14px; cursor:pointer; transition:.2s; display:flex; align-items:center; gap:6px; }
+.tab-pill.active, .tab-pill:hover { background:#FF4500; color:white; border-color:#FF4500; }
+.count-badge { background:rgba(255,255,255,.2); padding:1px 7px; border-radius:10px; font-size:12px; }
+.count-badge.red { background:rgba(255,69,0,.5); }
+
+.search-box-wrap { margin-bottom:18px; }
+.search-box-wrap input { width:100%; padding:12px 16px; border-radius:10px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.07); color:white; font-size:14px; outline:none; box-sizing:border-box; transition:border .2s; }
+.search-box-wrap input:focus { border-color:#FF4500; }
+.search-box-wrap input::placeholder { color:#555; }
+
+.friend-card { display:flex; align-items:center; gap:14px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); border-radius:14px; padding:14px 18px; margin-bottom:12px; transition:.2s; }
+.friend-card:hover { background:rgba(255,255,255,.09); transform:translateY(-2px); }
+
+.friend-avatar { width:46px; height:46px; border-radius:50%; background:linear-gradient(135deg,#FF4500,#ff9800); display:flex; align-items:center; justify-content:center; font-size:20px; font-weight:700; color:white; flex-shrink:0; }
+
+.friend-info { flex:1; display:flex; flex-direction:column; gap:2px; }
+.friend-info strong { font-size:15px; color:white; }
+.friend-info span { font-size:13px; color:#888; }
+.friend-stats { color:#666 !important; font-size:12px !important; }
+
+.fr-btn { padding:8px 16px; border-radius:8px; border:none; font-size:13px; font-weight:600; cursor:pointer; transition:.2s; white-space:nowrap; }
+.add-btn     { background:linear-gradient(135deg,#FF4500,#ff6a00); color:white; }
+.add-btn:hover { opacity:.9; }
+.accept-btn  { background:rgba(76,175,80,.2); border:1px solid #4caf50; color:#4caf50; }
+.accept-btn:hover { background:rgba(76,175,80,.3); }
+.reject-btn  { background:rgba(255,68,68,.1); border:1px solid rgba(255,68,68,.3); color:#ff6b6b; }
+.reject-btn:hover { background:rgba(255,68,68,.2); }
+.remove-btn  { background:transparent; border:1px solid rgba(255,255,255,.15); color:#aaa; }
+.remove-btn:hover { border-color:#ff4444; color:#ff4444; }
+.pending-btn { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); color:#888; cursor:default; }
+
+.empty-state { text-align:center; color:#666; padding:40px 20px; font-size:15px; }
+
+.upload-toast { display:none; position:fixed; bottom:28px; left:50%; transform:translateX(-50%); background:linear-gradient(135deg,#FF4500,#ff6a00); color:white; padding:12px 26px; border-radius:28px; font-weight:700; font-size:14px; z-index:99999; box-shadow:0 6px 24px rgba(255,69,0,.5); white-space:nowrap; }

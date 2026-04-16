@@ -1,0 +1,67 @@
+/* home.css */
+.stats-header { 
+    display:flex;
+    align-items:center;
+    gap:20px; background:rgba(255,255,255,.07);
+    padding:18px 24px;
+    border-radius:16px;
+    margin-bottom:24px;
+    width:100%; 
+    flex-wrap:wrap; 
+}
+
+.stat-item { display:flex; align-items:center; gap:10px; }
+.stat-icon { font-size:28px; }
+.stat-num  { font-size:24px; font-weight:800; color:var(--primary); font-family:'Rajdhani',sans-serif; }
+.stat-lbl  { font-size:12px; color:#888; }
+.upload-hero-btn { margin-left:auto; background:linear-gradient(135deg,#FF4500,#ff6a00); border:none; color:white; padding:12px 22px; border-radius:12px; font-weight:700; font-size:15px; cursor:pointer; transition:.2s; }
+.upload-hero-btn:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(255,69,0,.4); }
+.post-card { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:20px; margin-bottom:20px; width:100%; }
+.post-user { display:flex; align-items:center; gap:14px; margin-bottom:14px; position:relative; }
+.avatar { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,#FF4500,#ff9800); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:18px; color:white; flex-shrink:0; }
+.post-meta { color:#888; font-size:13px; }
+.post-media { width:100%; border-radius:12px; max-height:400px; object-fit:cover; margin:10px 0; }
+.post-caption { color:#ddd; font-size:15px; margin:10px 0; }
+.post-actions { display:flex; gap:12px; margin-top:12px; flex-wrap:wrap; }
+.btn-icon { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); color:#ccc; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:14px; transition:.2s; }
+.btn-icon:hover { background:rgba(255,69,0,.15); border-color:#FF4500; color:white; }
+.btn-icon.liked { color:#FF4500; border-color:#FF4500; }
+.video-placeholder { background:#111; border-radius:12px; height:160px; display:flex; align-items:center; justify-content:center; color:#555; font-size:14px; margin:10px 0; border:1px dashed #333; }
+.comment-section { display:flex; gap:8px; margin-top:12px; }
+.comment-section input { flex:1; padding:9px 12px; border-radius:8px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.07); color:white; font-size:13px; outline:none; }
+.comment-section input:focus { border-color:#FF4500; }
+.comment-section button { padding:9px 16px; background:#FF4500; border:none; border-radius:8px; color:white; cursor:pointer; font-weight:600; font-size:13px; }
+.comment-item { padding:7px 0; font-size:13px; color:#ccc; border-bottom:1px solid rgba(255,255,255,.05); display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.post-menu { margin-left:auto; display:flex; gap:6px; }
+.post-menu button { background:none; border:none; color:#777; cursor:pointer; font-size:15px; padding:4px; border-radius:6px; transition:.2s; }
+.post-menu button:hover { color:#FF4500; background:rgba(255,69,0,.1); }
+
+/* Upload Modal */
+.upload-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.75); z-index:9999; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
+.upload-overlay.active { display:flex; }
+.upload-modal { background:linear-gradient(135deg,rgba(18,18,18,.98),rgba(35,18,5,.98)); border:1px solid rgba(255,69,0,.3); border-radius:20px; padding:28px; width:90%; max-width:480px; position:relative; animation:slideUp .3s ease; max-height:90vh; overflow-y:auto; }
+@keyframes slideUp { from{transform:translateY(40px);opacity:0} to{transform:translateY(0);opacity:1} }
+.upload-modal h2 { color:#FF4500; text-align:center; margin:0 0 20px; }
+.upload-close { position:absolute; top:14px; right:18px; background:none; border:none; color:#aaa; font-size:22px; cursor:pointer; transition:.2s; }
+.upload-close:hover { color:#FF4500; }
+.drop-zone { border:2px dashed rgba(255,69,0,.4); border-radius:12px; padding:24px; text-align:center; cursor:pointer; margin-bottom:14px; transition:.3s; }
+.drop-zone:hover,.drop-zone.dragover { border-color:#FF4500; background:rgba(255,69,0,.07); }
+.dz-icon { font-size:36px; margin-bottom:6px; }
+.drop-zone span { color:#FF4500; font-weight:600; }
+.drop-zone p { color:#888; font-size:13px; margin:4px 0; }
+.file-name-display { font-size:13px; color:#FF4500; text-align:center; margin-bottom:8px; font-weight:600; }
+#upload-preview { display:none; width:100%; max-height:180px; object-fit:cover; border-radius:10px; margin-bottom:12px; }
+#upload-preview-video { display:none; width:100%; max-height:180px; border-radius:10px; margin-bottom:12px; }
+.upload-modal textarea,.upload-modal select,.upload-modal input[type=text] { width:100%; padding:11px 14px; border-radius:8px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.07); color:white; font-size:14px; margin-bottom:12px; box-sizing:border-box; outline:none; font-family:'DM Sans',sans-serif; transition:border .2s; }
+.upload-modal textarea { resize:none; height:76px; }
+.upload-modal textarea:focus,.upload-modal select:focus,.upload-modal input[type=text]:focus { border-color:#FF4500; }
+.upload-modal select option { background:#1a1a1a; }
+.upload-submit-btn { width:100%; padding:13px; background:linear-gradient(135deg,#FF4500,#ff6a00); border:none; border-radius:10px; color:white; font-size:15px; font-weight:700; cursor:pointer; transition:.2s; }
+.upload-submit-btn:hover { transform:translateY(-2px); box-shadow:0 6px 20px rgba(255,69,0,.4); }
+.upload-toast { display:none; position:fixed; bottom:28px; left:50%; transform:translateX(-50%); background:linear-gradient(135deg,#FF4500,#ff6a00); color:white; padding:12px 26px; border-radius:28px; font-weight:700; font-size:14px; z-index:99999; box-shadow:0 6px 24px rgba(255,69,0,.5); white-space:nowrap; }
+
+/* Widget stuff */
+.trending-item { padding:10px 14px; background:rgba(255,255,255,.05); border-radius:8px; margin-bottom:8px; cursor:pointer; font-size:14px; transition:.2s; }
+.trending-item:hover { background:rgba(255,69,0,.1); color:#FF4500; }
+.join-btn { background:linear-gradient(135deg,#FF4500,#ff6a00); border:none; color:white; padding:10px 18px; border-radius:8px; cursor:pointer; font-weight:600; width:100%; margin-top:8px; transition:.2s; }
+.join-btn:hover { opacity:.9; }

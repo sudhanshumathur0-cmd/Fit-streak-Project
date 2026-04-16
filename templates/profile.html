@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitStreak | Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='profile.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='my_logo.jpg') }}" type="image/jpeg">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='my_logo.jpg') }}" alt="Logo" class="nav-logo">
+        <span>FitStreak</span>
+    </div>
+    <div class="nav-right">
+        <span class="nav-greeting">Hey, <strong id="nav-username"></strong> 👋</span>
+        <a href="/profile" style="text-decoration:none;"><button class="profile-btn">👤 Profile</button></a>
+    </div>
+</div>
+<div class="dashboard">
+    <div class="sidebar">
+        <a href="/" id="nav-home">🏠 Home</a>
+        <a href="/leaderboard" id="nav-leaderboard">🏆 Leaderboard</a>
+        <a href="/challenges" id="nav-challenges">💎 Challenges</a>
+        <a href="/friends" id="nav-friends">👥 Friends</a>
+        <a href="/motivation" id="nav-motivation">💪 Motivation</a>
+        <div class="sidebar-divider"></div>
+        <a href="#" onclick="logoutUser()" style="color:#ff6b6b;">🚪 Logout</a>
+    </div>
+    <div class="main-content">
+
+        <!-- Profile Card -->
+        <div class="profile-card">
+            <div class="profile-pic-wrapper">
+                <img src="{{ url_for('static', filename='profile.jpg') }}" class="profile-avatar" id="profile-img" alt="Profile">
+                <label class="change-photo-btn" for="photo-input" title="Change Photo">📷</label>
+                <input type="file" id="photo-input" accept="image/*" style="display:none;" onchange="changeProfilePhoto(event)">
+            </div>
+            <div class="profile-info">
+                <h2 id="display-name">Loading...</h2>
+                <p id="display-bio"      class="bio-text"></p>
+                <p id="display-location" class="location-text"></p>
+                <p class="joined-text">📅 Joined: <span id="display-joined"></span></p>
+                <div class="profile-btns">
+                    <button class="edit-profile-btn" onclick="openEditModal()">✏️ Edit Profile</button>
+                    <button class="logout-btn"        onclick="logoutUser()">🚪 Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-box"><span class="stat-value" id="profile-streak">0</span><span class="stat-label">🔥 Streak</span></div>
+            <div class="stat-box"><span class="stat-value" id="profile-points">0</span><span class="stat-label">🏆 Points</span></div>
+            <div class="stat-box"><span class="stat-value" id="profile-workouts">0</span><span class="stat-label">📅 Workouts</span></div>
+            <div class="stat-box"><span class="stat-value" id="profile-friends">0</span><span class="stat-label">👥 Friends</span></div>
+        </div>
+
+        <!-- Achievements -->
+        <div class="section-card">
+            <h3 class="section-title">🏅 Achievements</h3>
+            <div class="badges-grid" id="badges-grid"></div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="edit-overlay" id="edit-overlay">
+    <div class="edit-modal">
+        <button class="modal-close" onclick="closeEditModal()">✕</button>
+        <h2>✏️ Edit Profile</h2>
+        <label>Full Name</label>
+        <input type="text" id="edit-name" placeholder="Your full name...">
+        <label>Bio</label>
+        <input type="text" id="edit-bio" placeholder="e.g. Gym Freak | CS Student">
+        <label>Location</label>
+        <input type="text" id="edit-location" placeholder="e.g. Meerut, UP">
+        <button class="save-btn" onclick="saveProfile()">💾 Save Changes</button>
+    </div>
+</div>
+
+<div class="upload-toast" id="upload-toast"></div>
+<script type="module" src="{{ url_for('static', filename='auth.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='profile.js') }}"></script>
+</body>
+</html>

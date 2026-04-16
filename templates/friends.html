@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitStreak | Friends</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='friends.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='my_logo.jpg') }}" type="image/jpeg">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='my_logo.jpg') }}" alt="Logo" class="nav-logo">
+        <span>FitStreak</span>
+    </div>
+    <div class="nav-right">
+        <span class="nav-greeting">Hey, <strong id="nav-username"></strong> 👋</span>
+        <a href="/profile" style="text-decoration:none;"><button class="profile-btn">👤 Profile</button></a>
+    </div>
+</div>
+<div class="dashboard">
+    <div class="sidebar">
+        <a href="/" id="nav-home">🏠 Home</a>
+        <a href="/leaderboard" id="nav-leaderboard">🏆 Leaderboard</a>
+        <a href="/challenges" id="nav-challenges">💎 Challenges</a>
+        <a href="/friends" id="nav-friends">👥 Friends</a>
+        <a href="/motivation" id="nav-motivation">💪 Motivation</a>
+        <div class="sidebar-divider"></div>
+        <a href="#" onclick="logoutUser()" style="color:#ff6b6b;">🚪 Logout</a>
+    </div>
+    <div class="main-content">
+        <h2 style="margin-bottom:16px;">👥 Friends</h2>
+        <div class="tabs-row">
+            <button class="tab-pill active" onclick="showTab('friends',this)">My Friends <span id="friends-count" class="count-badge"></span></button>
+            <button class="tab-pill" onclick="showTab('requests',this)">Requests <span id="req-count" class="count-badge red"></span></button>
+            <button class="tab-pill" onclick="showTab('discover',this)">Discover</button>
+        </div>
+        <div class="search-box-wrap">
+            <input type="text" id="friend-search" placeholder="🔍 Search by name or username..." oninput="onSearch()">
+        </div>
+        <div id="tab-friends"></div>
+        <div id="tab-requests"  style="display:none;"></div>
+        <div id="tab-discover"  style="display:none;"></div>
+    </div>
+    <div class="right-bar">
+        <div class="widget">
+            <h4>Your Stats</h4>
+            <p>🔥 Streak: <strong id="streak-count">0</strong></p>
+            <p>🏆 Points: <strong id="points-count">0</strong></p>
+        </div>
+        <div class="widget dark-widget">
+            <h4>💡 Tip</h4>
+            <p style="color:#aaa;font-size:13px;">Compete with friends and earn more points together!</p>
+        </div>
+    </div>
+</div>
+<div class="upload-toast" id="upload-toast"></div>
+<script type="module" src="{{ url_for('static', filename='auth.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='friends.js') }}"></script>
+</body>
+</html>

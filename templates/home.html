@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitStreak | Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='home.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='my_logo.jpg') }}" type="image/jpeg">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='my_logo.jpg') }}" alt="Logo" class="nav-logo">
+        <span>FitStreak</span>
+    </div>
+    <div class="nav-right">
+        <span class="nav-greeting">Hey, <strong id="nav-username"></strong> 👋</span>
+        <button class="action-btn" onclick="openUploadModal()">🏋️ Upload</button>
+        <a href="/profile" style="text-decoration:none;"><button class="profile-btn">👤 Profile</button></a>
+    </div>
+</div>
+
+<div class="dashboard">
+    <div class="sidebar">
+        <a href="/" id="nav-home">🏠 Home</a>
+        <a href="/leaderboard" id="nav-leaderboard">🏆 Leaderboard</a>
+        <a href="/challenges" id="nav-challenges">💎 Challenges</a>
+        <a href="/friends" id="nav-friends">👥 Friends</a>
+        <a href="/motivation" id="nav-motivation">💪 Motivation</a>
+        <div class="sidebar-divider"></div>
+        <a href="#" onclick="logoutUser()" style="color:#ff6b6b;">🚪 Logout</a>
+    </div>
+
+
+    <div class="main-content">
+        <div class="center-wrapper">
+            <!-- Streak Stats Bar -->
+            <div class="stats-header">
+                <div class="stat-item">
+                    <span class="stat-icon">🔥</span>
+                    <div><div class="stat-num" id="streak-count">0</div><div class="stat-lbl">Day Streak</div></div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">🏆</span>
+                    <div><div class="stat-num" id="points-count">0</div><div class="stat-lbl">Points</div></div>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">📅</span>
+                    <div><div class="stat-num" id="workouts-count">0</div><div class="stat-lbl">Workouts</div></div>
+                </div>
+                <button class="upload-hero-btn" onclick="openUploadModal()">+ Post Workout</button>
+            </div>
+            <!-- Feed -->
+            <div id="posts-feed" style="width:100%;"></div>
+            <div id="empty-feed" style="display:none;text-align:center;padding:40px;color:#666;">
+                <div style="font-size:48px;">🏋️</div>
+                <p style="margin-top:12px;">No posts yet.<br>Upload your first workout!</p>
+                <button class="action-btn" style="margin-top:16px;" onclick="openUploadModal()">🔥 Upload Now</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="right-bar">
+        <div class="widget">
+            <h4>🔥 Trending Challenges</h4>
+            <div class="trending-item" onclick="window.location.href='/challenges'">💎 100 Squats</div>
+            <div class="trending-item" onclick="window.location.href='/challenges'">💪 50 Push-Ups</div>
+            <div class="trending-item" onclick="window.location.href='/challenges'">🧘 30 Min Yoga</div>
+        </div>
+        <div class="widget dark-widget">
+            <h4>⚡ Daily Task</h4>
+            <p id="daily-task-text">Complete 50 Push-Ups!</p>
+            <button class="join-btn" onclick="completeDailyTask()">✅ Mark Complete</button>
+        </div>
+    </div>
+</div>
+
+<!-- Upload Modal -->
+<div class="upload-overlay" id="upload-overlay">
+    <div class="upload-modal">
+        <button class="upload-close" onclick="closeUploadModal()">✕</button>
+        <h2>💪 Post Workout</h2>
+        <div class="drop-zone" id="upload-drop-zone" onclick="triggerFileInput()">
+            <div id="drop-zone-text">
+                <div class="dz-icon">📁</div>
+                <span>Choose a Photo or Video</span>
+                <p>or drag & drop here</p>
+                <p style="font-size:12px;">JPG, PNG, MP4, MOV</p>
+            </div>
+        </div>
+        <p class="file-name-display" id="file-name-display"></p>
+        <img id="upload-preview" alt="Preview">
+        <video id="upload-preview-video" controls></video>
+        <input type="file" id="upload-file-input" accept="image/*,video/*" style="display:none;">
+        <textarea id="upload-caption" placeholder="What did you do today?"></textarea>
+        <select id="workout-type">
+            <option value="" disabled selected>Choose Workout Type</option>
+            <option value="gym">🏋️ Gym Workout</option>
+            <option value="running">🏃 Running</option>
+            <option value="yoga">🧘 Yoga</option>
+            <option value="sports">⚽ Sports</option>
+            <option value="cycling">🚴 Cycling</option>
+            <option value="other">💪 Other</option>
+        </select>
+        <input type="text" id="workout-duration" placeholder="Duration e.g. 45 min (Optional)">
+        <button class="upload-submit-btn" id="post-btn" onclick="submitWorkout()">🚀 Post Workout</button>
+    </div>
+</div>
+
+<!-- Edit Post Modal -->
+<div class="upload-overlay" id="edit-post-overlay">
+    <div class="upload-modal">
+        <button class="upload-close" onclick="closeEditPost()">✕</button>
+        <h2>✏️ Edit Post</h2>
+        <input type="hidden" id="edit-post-id">
+        <textarea id="edit-caption" placeholder="Edit caption..."></textarea>
+        <button class="upload-submit-btn" onclick="saveEditPost()">💾 Save Changes</button>
+    </div>
+</div>
+
+<div class="upload-toast" id="upload-toast"></div>
+<script type="module" src="{{ url_for('static', filename='auth.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='home.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* ===== MAIN.CSS - Global Styles ===== */
+:root {
+    --primary    : #FF4500;
+    --nav-bg     : rgba(0, 0, 0, 0.95);
+    --side-bg    : rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+    background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.65)),
+                url('/static/bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: white;
+    font-family: 'DM Sans', 'Segoe UI', sans-serif;
+    min-height: 100vh;
+}
+
+/* ── Navbar ─────────────────────────────────── */
+.navbar {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:0 28px; background:var(--nav-bg);
+    border-bottom:2px solid var(--primary);
+    height:62px; position:sticky; top:0; z-index:1000;
+}
+.logo-section { display:flex; align-items:center; gap:10px; }
+.nav-logo { width:36px; height:36px; border-radius:50%; object-fit:cover; }
+.logo-section span { font-weight:800; font-size:20px; color:var(--primary); font-family:'Rajdhani',sans-serif; }
+.nav-right { display:flex; align-items:center; gap:12px; }
+.nav-greeting { font-size:14px; color:#aaa; }
+.nav-greeting strong { color:white; }
+.action-btn { background:transparent; color:white; border:2px solid white; padding:7px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; transition:.2s; }
+.action-btn:hover { background:var(--primary); border-color:var(--primary); }
+.profile-btn { background:transparent; color:white; border:2px solid white; padding:7px 14px; border-radius:8px; cursor:pointer; font-size:13px; font-weight:600; transition:.2s; }
+.profile-btn:hover { background:rgba(255,255,255,.1); }
+
+/* ── Layout ─────────────────────────────────── */
+.dashboard { display:flex; width:100%; min-height:calc(100vh - 62px); }
+
+/* ── Sidebar ─────────────────────────────────── */
+.sidebar {
+    width:220px; flex-shrink:0;
+    background:var(--side-bg);
+    backdrop-filter:blur(15px);
+    padding-top:24px;
+    border-right:1px solid var(--glass-border);
+}
+.sidebar a {
+    display:block; color:#bbb; text-decoration:none;
+    padding:13px 28px; margin:3px 10px;
+    border-radius:10px; transition:.25s; font-size:15px;
+}
+.sidebar a:hover { background:rgba(255,255,255,.05); color:white; }
+.sidebar a.active {
+    background:rgba(255,69,0,.18); color:var(--primary);
+    border-left:4px solid var(--primary); font-weight:700;
+}
+.sidebar-divider { height:1px; background:var(--glass-border); margin:12px 20px; }
+
+/* ── Main Content ───────────────────────────── */
+.main-content {
+    flex:1; display:flex; flex-direction:column;
+    align-items:center; padding:28px 24px;
+    min-width:0;
+}
+.center-wrapper { width:100%; max-width:650px; }
+
+/* ── Right Bar ──────────────────────────────── */
+.right-bar {
+    width:280px; flex-shrink:0;
+    padding:24px 16px; display:flex;
+    flex-direction:column; gap:16px;
+}
+.widget {
+    background:rgba(0,0,0,.5); backdrop-filter:blur(10px);
+    border:1px solid var(--glass-border); border-radius:14px; padding:18px;
+}
+.dark-widget { background:rgba(255,69,0,.08); border-color:rgba(255,69,0,.2); }
+.widget h4 { font-size:15px; margin-bottom:12px; font-family:'Rajdhani',sans-serif; }
+.widget p  { font-size:13px; color:#ccc; margin-bottom:8px; }

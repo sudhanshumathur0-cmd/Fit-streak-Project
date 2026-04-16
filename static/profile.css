@@ -1,0 +1,49 @@
+/* profile.css */
+.main-content { display:flex; flex-direction:column; align-items:center; padding:28px 20px; gap:20px; }
+
+.profile-card { width:100%; max-width:700px; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1); border-radius:20px; padding:28px; display:flex; align-items:center; gap:28px; backdrop-filter:blur(10px); flex-wrap:wrap; }
+.profile-pic-wrapper { position:relative; flex-shrink:0; }
+.profile-avatar { width:110px; height:110px; border-radius:50%; object-fit:cover; border:3px solid #FF4500; box-shadow:0 0 20px rgba(255,69,0,.35); }
+.change-photo-btn { position:absolute; bottom:4px; right:4px; background:#FF4500; border-radius:50%; width:28px; height:28px; display:flex; align-items:center; justify-content:center; font-size:13px; cursor:pointer; border:2px solid #000; transition:.2s; }
+.change-photo-btn:hover { background:#ff6a00; }
+.profile-info { flex:1; min-width:200px; }
+.profile-info h2 { margin:0 0 6px; font-size:22px; }
+.bio-text { color:#ccc; font-size:14px; margin:4px 0; }
+.location-text { color:#aaa; font-size:13px; margin:4px 0; }
+.joined-text { color:#666; font-size:13px; margin:4px 0 14px; }
+.profile-btns { display:flex; gap:10px; flex-wrap:wrap; }
+.edit-profile-btn { background:transparent; border:2px solid #FF4500; color:#FF4500; padding:8px 18px; border-radius:8px; cursor:pointer; font-weight:700; font-size:13px; transition:.2s; }
+.edit-profile-btn:hover { background:#FF4500; color:white; }
+.logout-btn { background:transparent; border:2px solid #555; color:#aaa; padding:8px 18px; border-radius:8px; cursor:pointer; font-size:13px; transition:.2s; }
+.logout-btn:hover { border-color:#ff4444; color:#ff4444; }
+
+.stats-grid { width:100%; max-width:700px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+@media(max-width:600px) { .stats-grid { grid-template-columns:repeat(2,1fr); } }
+.stat-box { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.09); border-radius:14px; padding:18px 10px; text-align:center; transition:.2s; }
+.stat-box:hover { transform:translateY(-3px); }
+.stat-value { display:block; font-size:28px; font-weight:800; color:#FF4500; font-family:'Rajdhani',sans-serif; }
+.stat-label { display:block; font-size:12px; color:#aaa; margin-top:5px; }
+
+.section-card { width:100%; max-width:700px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.09); border-radius:18px; padding:22px; }
+.section-title { font-size:17px; font-family:'Rajdhani',sans-serif; color:white; margin:0 0 16px; border-bottom:1px solid rgba(255,255,255,.08); padding-bottom:10px; }
+.badges-grid { display:flex; flex-wrap:wrap; gap:12px; }
+.badge-item { background:rgba(255,69,0,.1); border:1px solid rgba(255,69,0,.25); border-radius:12px; padding:12px 16px; text-align:center; min-width:90px; transition:.2s; cursor:default; }
+.badge-item:hover { transform:translateY(-3px); }
+.badge-item.locked { background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.08); filter:grayscale(1); opacity:.5; }
+.badge-icon { font-size:26px; display:block; margin-bottom:5px; }
+.badge-name { font-size:11px; color:#ccc; display:block; }
+
+/* Edit Modal */
+.edit-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,.75); z-index:9999; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
+.edit-overlay.active { display:flex; }
+.edit-modal { background:linear-gradient(135deg,rgba(18,18,18,.98),rgba(35,18,5,.98)); border:1px solid rgba(255,69,0,.3); border-radius:20px; padding:28px; width:90%; max-width:420px; position:relative; animation:slideUp .3s ease; }
+@keyframes slideUp { from{transform:translateY(30px);opacity:0} to{transform:translateY(0);opacity:1} }
+.edit-modal h2 { color:#FF4500; text-align:center; margin:0 0 20px; }
+.modal-close { position:absolute; top:14px; right:18px; background:none; border:none; color:#aaa; font-size:22px; cursor:pointer; }
+.edit-modal label { display:block; font-size:12px; color:#aaa; margin-bottom:5px; letter-spacing:.5px; }
+.edit-modal input { width:100%; padding:11px 14px; border-radius:8px; border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.07); color:white; font-size:14px; margin-bottom:14px; box-sizing:border-box; outline:none; transition:border .2s; font-family:'DM Sans',sans-serif; }
+.edit-modal input:focus { border-color:#FF4500; }
+.save-btn { width:100%; padding:13px; background:linear-gradient(135deg,#FF4500,#ff6a00); border:none; border-radius:10px; color:white; font-size:15px; font-weight:700; cursor:pointer; transition:.2s; }
+.save-btn:hover { opacity:.9; }
+
+.upload-toast { display:none; position:fixed; bottom:28px; left:50%; transform:translateX(-50%); background:linear-gradient(135deg,#FF4500,#ff6a00); color:white; padding:12px 26px; border-radius:28px; font-weight:700; font-size:14px; z-index:99999; box-shadow:0 6px 24px rgba(255,69,0,.5); }

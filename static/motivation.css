@@ -1,0 +1,69 @@
+/* motivation.css */
+.section-title { font-size:20px; font-family:'Rajdhani',sans-serif; margin:28px 0 14px; color:white; border-left:4px solid #FF4500; padding-left:12px; }
+
+/* Quote Hero - full width vertical card */
+.quote-hero {
+    width:100%;
+    background:linear-gradient(135deg, rgba(255,69,0,.15), rgba(255,106,0,.08));
+    border:1px solid rgba(255,69,0,.3);
+    border-radius:20px;
+    padding:48px 40px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+    transition:opacity .2s;
+    margin-bottom:8px;
+}
+.quote-hero::before {
+    content:'"';
+    position:absolute;
+    top:-20px; left:20px;
+    font-size:180px;
+    color:rgba(255,69,0,.08);
+    font-family:Georgia,serif;
+    line-height:1;
+    pointer-events:none;
+}
+.quote-flame  { font-size:48px; margin-bottom:12px; display:block; animation:flamePulse 2s ease-in-out infinite; }
+@keyframes flamePulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.1)} }
+.quote-label  { font-size:12px; letter-spacing:3px; color:#FF4500; font-weight:700; margin-bottom:20px; }
+.quote-text   { font-size:22px; font-style:italic; line-height:1.7; color:#f0f0f0; max-width:600px; margin:0 auto 16px; }
+.quote-author { color:#888; font-size:15px; margin-bottom:24px; }
+.new-quote-btn { background:transparent; border:2px solid #FF4500; color:#FF4500; padding:10px 28px; border-radius:24px; font-size:15px; font-weight:700; cursor:pointer; transition:.2s; font-family:'DM Sans',sans-serif; }
+.new-quote-btn:hover { background:#FF4500; color:white; }
+
+/* Tips - vertical full-width cards */
+.tips-list { display:flex; flex-direction:column; gap:12px; width:100%; }
+.tip-card {
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:14px;
+    padding:18px 22px;
+    transition:.2s;
+}
+.tip-card:hover { background:rgba(255,255,255,.09); transform:translateX(4px); }
+.tip-icon { font-size:32px; flex-shrink:0; }
+.tip-body strong { font-size:16px; color:white; display:block; margin-bottom:4px; }
+.tip-body p { color:#aaa; font-size:14px; margin:0; line-height:1.5; }
+
+/* Video Cards - full width with YouTube embed */
+.videos-list { display:flex; flex-direction:column; gap:20px; width:100%; }
+.video-card {
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;
+    overflow:hidden;
+    transition:.2s;
+}
+.video-card:hover { border-color:rgba(255,69,0,.3); box-shadow:0 8px 28px rgba(0,0,0,.3); }
+.video-meta { padding:16px 20px 12px; }
+.video-meta h4 { font-size:17px; font-family:'Rajdhani',sans-serif; color:white; margin:0 0 6px; }
+.video-meta p  { color:#aaa; font-size:13px; margin:0 0 8px; }
+.video-tags { font-size:12px; color:#666; }
+.video-embed { width:100%; }
+.video-embed iframe { width:100%; height:360px; display:block; border:none; }
+
+.upload-toast { display:none; position:fixed; bottom:28px; left:50%; transform:translateX(-50%); background:linear-gradient(135deg,#FF4500,#ff6a00); color:white; padding:12px 26px; border-radius:28px; font-weight:700; font-size:14px; z-index:99999; box-shadow:0 6px 24px rgba(255,69,0,.5); }

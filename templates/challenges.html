@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitStreak | Challenges</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='challenges.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='my_logo.jpg') }}" type="image/jpeg">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='my_logo.jpg') }}" alt="Logo" class="nav-logo">
+        <span>FitStreak</span>
+    </div>
+    <div class="nav-right">
+        <span class="nav-greeting">Hey, <strong id="nav-username"></strong> 👋</span>
+        <a href="/profile" style="text-decoration:none;"><button class="profile-btn">👤 Profile</button></a>
+    </div>
+</div>
+<div class="dashboard">
+    <div class="sidebar">
+        <a href="/" id="nav-home">🏠 Home</a>
+        <a href="/leaderboard" id="nav-leaderboard">🏆 Leaderboard</a>
+        <a href="/challenges" id="nav-challenges">💎 Challenges</a>
+        <a href="/friends" id="nav-friends">👥 Friends</a>
+        <a href="/motivation" id="nav-motivation">💪 Motivation</a>
+        <div class="sidebar-divider"></div>
+        <a href="#" onclick="logoutUser()" style="color:#ff6b6b;">🚪 Logout</a>
+    </div>
+    <div class="main-content">
+        <div class="challenges-header">
+            <h2>💎 Active Challenges</h2>
+            <p>Accept a challenge, complete it, then upload proof to earn points!</p>
+        </div>
+        <div class="filter-row">
+            <button class="filter-btn active" onclick="filterChallenges('all',this)">All</button>
+            <button class="filter-btn" onclick="filterChallenges('strength',this)">💪 Strength</button>
+            <button class="filter-btn" onclick="filterChallenges('cardio',this)">🏃 Cardio</button>
+            <button class="filter-btn" onclick="filterChallenges('yoga',this)">🧘 Yoga</button>
+        </div>
+        <!-- Grid: 3 cards per row -->
+        <div class="challenges-grid" id="challenges-grid"></div>
+    </div>
+    <div class="right-bar">
+        <div class="widget">
+            <h4>📊 Your Stats</h4>
+            <p>🔥 Streak: <strong id="streak-count">0</strong></p>
+            <p>🏆 Points: <strong id="points-count">0</strong></p>
+            <p>💎 Done: <strong id="challenges-done">0</strong></p>
+        </div>
+        <div class="widget dark-widget">
+            <h4>🏅 Rewards</h4>
+            <p>💎 100 Squats → +50 pts</p>
+            <p>💪 50 Push-Ups → +45 pts</p>
+            <p>🏃 1km Run → +40 pts</p>
+            <p>🚴 2km Cycling → +35 pts</p>
+            <p>🧘 30 Min Yoga → +40 pts</p>
+        </div>
+    </div>
+</div>
+
+<!-- Challenge Proof Modal -->
+<div class="proof-overlay" id="proof-overlay">
+    <div class="proof-modal">
+        <button class="upload-close" onclick="closeProofModal()">✕</button>
+        <h2 id="proof-title">Complete Challenge</h2>
+        <p style="color:#aaa;font-size:14px;margin-bottom:16px;">Upload a photo or video as proof of completion.</p>
+        <input type="hidden" id="proof-challenge-id">
+        <input type="hidden" id="proof-challenge-reward">
+        <div class="drop-zone" id="proof-drop-zone" onclick="document.getElementById('proof-file').click()">
+            <div class="dz-icon">📸</div>
+            <span>Upload Proof (Photo/Video)</span>
+            <p style="color:#888;font-size:13px;">Required to earn points</p>
+        </div>
+        <p class="file-name-display" id="proof-file-name"></p>
+        <img id="proof-preview" style="display:none;width:100%;border-radius:10px;max-height:160px;object-fit:cover;margin-bottom:12px;">
+        <input type="file" id="proof-file" accept="image/*,video/*" style="display:none;">
+        <button class="upload-submit-btn" onclick="submitProof()">✅ Mark as Complete</button>
+    </div>
+</div>
+
+<div class="upload-toast" id="upload-toast"></div>
+<script type="module" src="{{ url_for('static', filename='auth.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='challenges.js') }}"></script>
+</body>
+</html>

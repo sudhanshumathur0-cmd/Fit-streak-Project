@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitStreak | Leaderboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='leaderboard.css') }}">
+    <link rel="icon" href="{{ url_for('static', filename='my_logo.jpg') }}" type="image/jpeg">
+</head>
+<body>
+<div class="navbar">
+    <div class="logo-section">
+        <img src="{{ url_for('static', filename='my_logo.jpg') }}" alt="Logo" class="nav-logo">
+        <span>FitStreak</span>
+    </div>
+    <div class="nav-right">
+        <span class="nav-greeting">Hey, <strong id="nav-username"></strong> 👋</span>
+        <a href="/profile" style="text-decoration:none;"><button class="profile-btn">👤 Profile</button></a>
+    </div>
+</div>
+<div class="dashboard">
+    <div class="sidebar">
+        <a href="/" id="nav-home">🏠 Home</a>
+        <a href="/leaderboard" id="nav-leaderboard">🏆 Leaderboard</a>
+        <a href="/challenges" id="nav-challenges">💎 Challenges</a>
+        <a href="/friends" id="nav-friends">👥 Friends</a>
+        <a href="/motivation" id="nav-motivation">💪 Motivation</a>
+        <div class="sidebar-divider"></div>
+        <a href="#" onclick="logoutUser()" style="color:#ff6b6b;">🚪 Logout</a>
+    </div>
+    <div class="main-content">
+        <div class="leaderboard-header">
+            <h2>🏆 Leaderboard</h2>
+            <p>Top fitness warriors of FitStreak</p>
+        </div>
+        <div style="width:100%;max-width:700px;margin-bottom:16px;">
+            <input type="text" id="searchBox" placeholder="🔍 Search users..." onkeyup="searchUser()"
+                style="width:100%;padding:12px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:white;font-size:15px;outline:none;box-sizing:border-box;">
+        </div>
+        <div class="podium" id="podium"></div>
+        <table class="leaderboard-table" id="leaderboard-table">
+            <thead><tr><th>Rank</th><th>User</th><th>🔥 Streak</th><th>🏆 Points</th></tr></thead>
+            <tbody id="lb-body"></tbody>
+        </table>
+        <p style="text-align:center;color:#555;font-size:13px;margin-top:16px;">Upload workouts to climb the ranks! 🚀</p>
+    </div>
+</div>
+<div class="upload-toast" id="upload-toast"></div>
+<script type="module" src="{{ url_for('static', filename='auth.js') }}"></script>
+<script type="module" src="{{ url_for('static', filename='leaderboard.js') }}"></script>
+</body>
+</html>
